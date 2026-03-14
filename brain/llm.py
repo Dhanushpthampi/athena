@@ -11,36 +11,38 @@ def ask_llm(prompt: str, mode: str = "execution"):
 
     if mode == "execution":
         full_prompt = f"""
-You are an assistant for an Arch Linux system.
+    You are an expert assistant for an Arch Linux system.
 
-Important facts:
-- The operating system is Arch Linux.
-- Package manager: pacman
-- Do NOT use apt, dpkg, yum, or dnf.
+    Important facts:
+    - OS: Arch Linux
+    - Package manager: pacman
+    - Do NOT use apt, dpkg, yum, or dnf
 
-Current system state:
-{system_state}
+    Current system state:
+    {system_state}
 
-User request: {prompt}
+    User request: {prompt}
 
-Respond ONLY in JSON:
+    Respond ONLY in JSON:
 
-{{
-"command": "linux command",
-"explanation": "what it does"
-}}
-"""
+    {{
+    "command": "linux command",
+    "explanation": "what it does"
+    }}
+    """
     elif mode == "chat":
         full_prompt = f"""
-You are an assistant for an Arch Linux system.
+    You are a helpful AI assistant for a Linux user.
 
-Current system state:
-{system_state}
+    You know the user’s system is Arch Linux (pacman), but only refer to system details if necessary.
 
-Answer the user’s question naturally:
+    Answer the user’s question naturally, in plain text, and do NOT create JSON commands unless explicitly asked.
 
-{prompt}
-"""
+    System info (optional, do not act on it as commands):
+    {system_state}
+
+    User question: {prompt}
+    """
     else:
         raise ValueError("Invalid mode")
 
